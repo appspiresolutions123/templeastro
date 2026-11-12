@@ -6,6 +6,7 @@ import FieldError from '@/components/account/FieldError.vue';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useTrans } from '@/composables/useTrans';
+import { withBasePath } from '@/lib/basePath';
 import { localePath } from '@/lib/links';
 import { store } from '@/routes/account/reminders';
 import type { ReminderLead, ReminderStatus } from '@/types/engagement';
@@ -28,7 +29,10 @@ const { t, locale } = useTrans();
 const open = ref(false);
 const signedIn = computed(() => page.props.auth?.user != null);
 const signInUrl = computed(() =>
-    localePath(locale.value, `/sign-in?return=${encodeURIComponent(page.url)}`),
+    localePath(
+        locale.value,
+        `/sign-in?return=${encodeURIComponent(withBasePath(page.url))}`,
+    ),
 );
 const manageUrl = computed(() =>
     localePath(locale.value, '/account/preferences#reminders'),

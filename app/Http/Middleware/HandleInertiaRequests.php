@@ -51,6 +51,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'basePath' => config('app.folder'),
             'locale' => fn () => app()->getLocale(),
             'locales' => collect(config('temple.locales'))->map(fn ($l, $code) => ['code' => $code, ...$l])->values(),
             'auth' => [

@@ -71,7 +71,7 @@ class PreferencesController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Preferences saved.', [], $validated['preferred_locale'])]);
 
-        $response = redirect('/'.$validated['preferred_locale'].'/account/preferences')
+        $response = to_route('account.preferences', ['locale' => $validated['preferred_locale']])
             ->withCookie(cookie('locale', $validated['preferred_locale'], 60 * 24 * 365));
 
         if ($slug = City::query()->whereKey($validated['city_id'] ?? 0)->value('slug')) {

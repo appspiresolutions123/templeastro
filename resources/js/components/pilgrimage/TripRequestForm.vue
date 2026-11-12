@@ -5,6 +5,7 @@ import { computed, watch } from 'vue';
 import { Spinner } from '@/components/ui/spinner';
 import { useFormat } from '@/composables/useFormat';
 import { useTrans } from '@/composables/useTrans';
+import { withBasePath } from '@/lib/basePath';
 import { localePath } from '@/lib/links';
 import { request as requestRoute } from '@/routes/pilgrimages';
 import type {
@@ -139,7 +140,7 @@ const removeTraveller = (index: number) => form.travellers.splice(index, 1);
 const signInHref = computed(() =>
     localePath(
         locale.value,
-        `/sign-in?return=${encodeURIComponent(page.url.split('?')[0])}`,
+        `/sign-in?return=${encodeURIComponent(withBasePath(page.url.split('?')[0]))}`,
     ),
 );
 

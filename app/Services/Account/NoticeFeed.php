@@ -105,7 +105,10 @@ class NoticeFeed
         $locale = app()->getLocale();
 
         if ($booking !== null) {
-            return '/'.$locale.'/account/bookings/'.$booking->id;
+            return route('account.bookings.show', [
+                'locale' => $locale,
+                'booking' => $booking->id,
+            ]);
         }
 
         $root = rtrim((string) config('app.url'), '/');
@@ -115,12 +118,18 @@ class NoticeFeed
             $host = (string) parse_url($match[0], PHP_URL_HOST);
 
             if ($path !== '' && ($host === '' || $host === parse_url($root, PHP_URL_HOST) || $host === request()->getHost())) {
+                $basePath = (string) config('app.folder');
+
+                if ($basePath !== '' && ($path === $basePath || str_starts_with($path, $basePath.'/'))) {
+                    $path = substr($path, strlen($basePath)) ?: '/';
+                }
+
                 // Show the page in the reader's current language.
-                return preg_replace('~^/(en|te)(?=/|$)~', '/'.$locale, $path).((string) parse_url($match[0], PHP_URL_FRAGMENT) !== '' ? '#'.parse_url($match[0], PHP_URL_FRAGMENT) : '');
+                return $basePath.preg_replace('~^/(en|te)(?=/|$)~', '/'.$locale, $path).((string) parse_url($match[0], PHP_URL_FRAGMENT) !== '' ? '#'.parse_url($match[0], PHP_URL_FRAGMENT) : '');
             }
         }
 
-        return '/'.$locale.'/account';
+        return route('account.dashboard', ['locale' => $locale]);
     }
 
     /**

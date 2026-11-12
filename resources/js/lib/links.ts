@@ -1,16 +1,19 @@
 import type { ProviderCard, ServiceCard, ServiceDomain } from '@/types/domain';
+import { basePath, withBasePath } from '@/lib/basePath';
 
 /**
  * Locale-prefixed URL helpers for the public shell and shared cards.
  * Paths follow the PRD route table (section 03).
  */
 export const localePath = (locale: string, path = '') =>
-    `/${locale}${path ? (path.startsWith('/') ? path : `/${path}`) : ''}`;
+    withBasePath(
+        `/${locale}${path ? (path.startsWith('/') ? path : `/${path}`) : ''}`,
+    );
 
 export const domainPath: Record<ServiceDomain, string> = {
-    pooja: '/poojas',
-    astrology: '/astrology',
-    vastu: '/vastu',
+    pooja: withBasePath('/poojas'),
+    astrology: withBasePath('/astrology'),
+    vastu: withBasePath('/vastu'),
 };
 
 export const serviceUrl = (
@@ -44,13 +47,19 @@ export const bookUrl = (locale: string, serviceId: number, query = '') =>
 
 /** Switch the locale segment of the current path, keeping the rest. */
 export const switchLocalePath = (currentPath: string, nextLocale: string) => {
-    const parts = currentPath.split('/');
+    const base = basePath();
+    const appPath =
+        currentPath.startsWith(base) &&
+        (currentPath.length === base.length || currentPath[base.length] === '/')
+            ? currentPath.slice(base.length) || '/'
+            : currentPath;
+    const parts = appPath.split('/');
 
     if (parts.length > 1 && /^(en|te)$/.test(parts[1])) {
         parts[1] = nextLocale;
 
-        return parts.join('/') || `/${nextLocale}`;
+        return withBasePath(parts.join('/') || `/${nextLocale}`);
     }
 
-    return `/${nextLocale}`;
+    return withBasePath(`/${nextLocale}`);
 };

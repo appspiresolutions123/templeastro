@@ -1,4 +1,3 @@
-
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { initializeTheme } from '@/composables/useAppearance';
 import { loadLocale } from '@/composables/useTrans';
@@ -21,8 +20,7 @@ router.on('before', (event) => {
     const target =
         new URL(visit.url, window.location.origin).pathname.match(
             /^\/(te)(\/|$)/,
-        )?.[1] ??
-        (visit.data as Record<string, unknown> | undefined)?.locale;
+        )?.[1] ?? (visit.data as Record<string, unknown> | undefined)?.locale;
 
     if (typeof target === 'string') {
         void loadLocale(target);
@@ -42,49 +40,49 @@ const initialLocale =
         ? document.documentElement.lang || 'en'
         : 'en';
 
-void loadLocale(initialLocale).then(() =>
-    createInertiaApp({
-        title: (title) => (title ? `${title} · ${appName}` : appName),
-
-        layout: (name) => {
-            switch (true) {
-                case name.startsWith('sandbox/'):
-                    return null;
-                case name.startsWith('account/'):
-                    return [PublicLayout, AccountLayout];
-                case name.startsWith('admin/'):
-                    return AdminLayout;
-                case name.startsWith('partner/'):
-                    return PartnerLayout;
-                case name.startsWith('auth/'):
-                    return AuthLayout;
-                case name.startsWith('settings/'):
-                    return [AdminLayout, SettingsLayout];
-                default:
-                    return PublicLayout;
-            }
-        },
-
-        withApp: (app) => {
-            app.directive('reveal', reveal);
-
-            app.directive('focus', {
-                mounted: (el: HTMLElement, shouldFocus) => {
-                    if (shouldFocus.value !== false) {
-                        el.focus();
-                    }
-                },
-            });
-        },
-
-        progress: {
-            color: '#FFC53D',
-        },
-    }),
-);
-
 // Browser-only initialization
 if (typeof window !== 'undefined') {
     initializeTheme();
     initializeFlashToast();
 }
+
+await loadLocale(initialLocale);
+
+createInertiaApp({
+    title: (title) => (title ? `${title} · ${appName}` : appName),
+
+    layout: (name) => {
+        switch (true) {
+            case name.startsWith('sandbox/'):
+                return null;
+            case name.startsWith('account/'):
+                return [PublicLayout, AccountLayout];
+            case name.startsWith('admin/'):
+                return AdminLayout;
+            case name.startsWith('partner/'):
+                return PartnerLayout;
+            case name.startsWith('auth/'):
+                return AuthLayout;
+            case name.startsWith('settings/'):
+                return [AdminLayout, SettingsLayout];
+            default:
+                return PublicLayout;
+        }
+    },
+
+    withApp: (app) => {
+        app.directive('reveal', reveal);
+
+        app.directive('focus', {
+            mounted: (el: HTMLElement, shouldFocus) => {
+                if (shouldFocus.value !== false) {
+                    el.focus();
+                }
+            },
+        });
+    },
+
+    progress: {
+        color: '#FFC53D',
+    },
+});

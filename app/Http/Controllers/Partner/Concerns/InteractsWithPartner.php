@@ -44,6 +44,6 @@ trait InteractsWithPartner
     {
         Inertia::flash('toast', ['type' => $type, 'message' => $message]);
 
-        return redirect()->to($to);
+        return redirect()->to(url($to));
     }
 }

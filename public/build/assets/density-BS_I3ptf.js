@@ -1,0 +1,1 @@
+import{Qn as e,Sn as t}from"./dist-POwtexY0.js";var n=`admin.table.density`,r=e(typeof window>`u`?`comfortable`:(()=>{try{return localStorage.getItem(n)===`compact`?`compact`:`comfortable`}catch{return`comfortable`}})());t(r,e=>{try{localStorage.setItem(n,e)}catch{}});export{r as t};

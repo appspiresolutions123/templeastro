@@ -1,0 +1,1 @@
+import{Jt as e,Q as t,cr as n,lt as r}from"./dist-POwtexY0.js";import{t as i}from"./usePartner-jICyq4Vz.js";import{t as a}from"./StatusBadge-DxCkmteo.js";var o=r({__name:`SubmissionBadge`,props:{status:{}},setup(r){let{submissionLabel:o,submissionTone:s}=i();return(i,c)=>(e(),t(a,{tone:n(s)(r.status),label:n(o)(r.status)},null,8,[`tone`,`label`]))}});export{o as t};

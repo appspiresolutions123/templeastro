@@ -1,0 +1,1 @@
+var e=`/build/`.replace(/\/build\/$/,``).replace(/\/+$/,``);function t(){return typeof document>`u`?e:document.querySelector(`meta[name="app-base-path"]`)?.content.replace(/\/+$/,``)??e}function n(e){let n=t();return n===``||!e.startsWith(`/`)||e.startsWith(`//`)||e===n||e.startsWith(`${n}/`)?e:e===`/`?n:`${n}${e}`}export{n,t};

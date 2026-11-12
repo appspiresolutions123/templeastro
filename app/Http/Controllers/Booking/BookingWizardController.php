@@ -129,7 +129,12 @@ class BookingWizardController extends Controller
 
         // "Save and sign in to upload": keep the details in the draft and come back to this step.
         if ($request->input('after') === 'sign-in' && $request->user() === null) {
-            return redirect()->route('sign-in', ['return' => '/'.$locale.'/book/'.$service->id.'/details']);
+            return redirect()->route('sign-in', [
+                'return' => $this->pathForRoute('booking.details', [
+                    'locale' => $locale,
+                    'serviceId' => $service->id,
+                ]),
+            ]);
         }
 
         return to_route('booking.schedule', ['serviceId' => $service->id]);
@@ -215,7 +220,12 @@ class BookingWizardController extends Controller
         if ($request->user() === null) {
             Inertia::flash('toast', ['type' => 'info', 'message' => __('Sign in to submit your request. Your draft is kept for :hours hours.', ['hours' => $this->drafts->ttlHours()])]);
 
-            return redirect()->route('sign-in', ['return' => '/'.$locale.'/book/'.$service->id.'/review']);
+            return redirect()->route('sign-in', [
+                'return' => $this->pathForRoute('booking.review', [
+                    'locale' => $locale,
+                    'serviceId' => $service->id,
+                ]),
+            ]);
         }
 
         return to_route('booking.review', ['serviceId' => $service->id]);
@@ -383,6 +393,22 @@ class BookingWizardController extends Controller
             ServiceDomain::Astrology => route('astrology.service', ['serviceSlug' => $service->slug]),
             ServiceDomain::Vastu => route('vastu.service', ['serviceSlug' => $service->slug]),
         };
+    }
+
+    /**
+     * Get a same-site route path, including any deployment folder.
+     *
+     * @param  array<string, int|string>  $parameters
+     */
+    private function pathForRoute(string $name, array $parameters): string
+    {
+        $path = parse_url(route($name, $parameters), PHP_URL_PATH);
+
+        if (! is_string($path)) {
+            throw new \LogicException("Route [{$name}] did not generate a path.");
+        }
+
+        return $path;
     }
 
     /**

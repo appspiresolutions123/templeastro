@@ -35,7 +35,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::permanentRedirect('admin/sign-in', '/admin/login');
+Route::match(['GET', 'HEAD'], 'admin/sign-in', fn () => redirect()->route('login', [], 301));
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'staff'])->group(function (): void {
     Route::get('/', DashboardController::class)->name('dashboard');

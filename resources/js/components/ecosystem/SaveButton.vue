@@ -7,6 +7,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { Heart } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useTrans } from '@/composables/useTrans';
+import { withBasePath } from '@/lib/basePath';
 import { localePath } from '@/lib/links';
 import { store as saveItem } from '@/routes/account/saved';
 import type { SaveableType } from '@/types/ecosystem';
@@ -35,7 +36,10 @@ const label = computed(() =>
         : t('Save :name', { name: props.name }),
 );
 const signInUrl = computed(() =>
-    localePath(locale.value, `/sign-in?return=${encodeURIComponent(page.url)}`),
+    localePath(
+        locale.value,
+        `/sign-in?return=${encodeURIComponent(withBasePath(page.url))}`,
+    ),
 );
 
 const toggle = () => {

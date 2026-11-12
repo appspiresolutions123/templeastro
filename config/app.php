@@ -54,6 +54,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'folder' => trim(trim((string) env('APP_FOLDER', ''), '/')) === ''
+        ? ''
+        : '/'.trim((string) env('APP_FOLDER', ''), '/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

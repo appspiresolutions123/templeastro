@@ -1,0 +1,1 @@
+var e={urgent:`danger`,high:`action`,normal:`info`,low:`muted`},t={open:`info`,in_progress:`action`,awaiting_user:`warning`,resolved:`success`,closed:`muted`};export{e as n,t};

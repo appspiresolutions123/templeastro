@@ -1,0 +1,1 @@
+import"./dist-POwtexY0.js";function e(e){return e==null?`—`:e<48?`${e} h`:`${Math.floor(e/24)} d`}function t(){let e=document.cookie.split(`; `).find(e=>e.startsWith(`XSRF-TOKEN=`));return e?decodeURIComponent(e.split(`=`)[1]):``}export{t as n,e as t};

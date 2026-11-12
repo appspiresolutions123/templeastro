@@ -26,6 +26,9 @@ class TripRequestController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Trip request :reference sent. You will receive an exact offer to review before paying.', ['reference' => $booking->reference])]);
 
-        return redirect()->to('/'.$locale.'/account/bookings/'.$booking->id);
+        return to_route('account.bookings.show', [
+            'locale' => $locale,
+            'booking' => $booking->id,
+        ]);
     }
 }

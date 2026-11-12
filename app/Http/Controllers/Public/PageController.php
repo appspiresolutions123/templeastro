@@ -62,7 +62,7 @@ class PageController extends Controller
     public function show(string $locale, string $slug): Response|RedirectResponse|HttpResponse
     {
         if (in_array($slug, self::BUILT_IN, true)) {
-            return redirect('/'.$locale.'/'.$slug, 301);
+            return redirect()->to(url('/'.$locale.'/'.$slug), 301);
         }
 
         $page = Page::query()->where('slug', $slug)->firstOrFail();

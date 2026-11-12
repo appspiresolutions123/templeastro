@@ -1,0 +1,1 @@
+import{i as e}from"./imagery-rzusLcBE.js";var t=[[/kashi|varanasi|prayag|ganga/,e.diyasRow],[/arunachal|girivalam|tiruvannamalai/,e.gopuram],[/srisailam|mahanandi|mallikarjuna/,e.gopuram2],[/tirumala|tirupati|balaji/,e.templeTowers]],n=(n,r)=>r??t.find(([e])=>e.test(n))?.[1]??e.templeBell;export{n as t};

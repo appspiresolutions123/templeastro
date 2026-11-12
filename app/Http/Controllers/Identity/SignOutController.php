@@ -22,6 +22,6 @@ class SignOutController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('You have signed out.')]);
 
-        return redirect('/'.app()->getLocale());
+        return to_route('home', ['locale' => app()->getLocale()]);
     }
 }

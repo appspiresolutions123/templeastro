@@ -84,6 +84,19 @@ class PasswordChangeController extends Controller
      */
     private function home(User $user): string
     {
-        return $user->is_staff ? '/admin' : ($user->isPartner() ? '/partner' : '/');
+        if ($user->is_staff) {
+            return route('admin.dashboard');
+        }
+
+        if ($user->isPartner()) {
+            return route('partner.dashboard');
+        }
+
+        $locale = $user->preferred_locale;
+        $locale = array_key_exists($locale, config('temple.locales'))
+            ? $locale
+            : config('temple.default_locale');
+
+        return route('account.dashboard', ['locale' => $locale]);
     }
 }

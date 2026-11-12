@@ -42,11 +42,30 @@ class PreferenceController extends Controller
      */
     private function safeReturnPath(?string $return, string $locale): string
     {
+        $basePath = (string) config('app.folder', '');
+        $defaultPath = rtrim($basePath, '/').'/'.$locale;
+
         if (! $return || ! str_starts_with($return, '/') || str_starts_with($return, '//')) {
-            return '/'.$locale;
+            return $defaultPath;
         }
 
-        $segments = explode('/', ltrim($return, '/'));
+        $parts = parse_url($return);
+
+        if ($parts === false) {
+            return $defaultPath;
+        }
+
+        $path = $parts['path'] ?? null;
+
+        if (! is_string($path) || $path === '') {
+            return $defaultPath;
+        }
+
+        if ($basePath !== '' && ($path === $basePath || str_starts_with($path, $basePath.'/'))) {
+            $path = substr($path, strlen($basePath)) ?: '/';
+        }
+
+        $segments = array_values(array_filter(explode('/', trim($path, '/')), fn (string $segment): bool => $segment !== ''));
 
         if (array_key_exists($segments[0] ?? '', config('temple.locales'))) {
             $segments[0] = $locale;
@@ -54,6 +73,16 @@ class PreferenceController extends Controller
             array_unshift($segments, $locale);
         }
 
-        return '/'.implode('/', $segments);
+        $path = $basePath.'/'.implode('/', $segments);
+
+        if (isset($parts['query'])) {
+            $path .= '?'.$parts['query'];
+        }
+
+        if (isset($parts['fragment'])) {
+            $path .= '#'.$parts['fragment'];
+        }
+
+        return $path;
     }
 }

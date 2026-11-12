@@ -24,6 +24,6 @@ class SignedOutResponse implements LogoutResponse
             return new JsonResponse('', 204);
         }
 
-        return redirect('/admin/login')->with('status', __('You have signed out.'));
+        return to_route('login')->with('status', __('You have signed out.'));
     }
 }

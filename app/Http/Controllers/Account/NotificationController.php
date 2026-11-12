@@ -60,7 +60,8 @@ class NotificationController extends Controller
 
         $booking = $log->booking_id ? Booking::query()->where('user_id', $user->id)->find($log->booking_id) : null;
 
-        return redirect($this->feed->target($log, $booking) ?? '/'.$locale.'/account');
+        return redirect($this->feed->target($log, $booking)
+            ?? route('account.dashboard', ['locale' => $locale]));
     }
 
     /**

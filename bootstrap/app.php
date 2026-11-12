@@ -51,14 +51,19 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectUsersTo(function (Request $request): string {
             if ($request->user()?->is_staff) {
-                return '/admin';
+                return route('admin.dashboard');
             }
 
             if ($request->user()?->isPartner()) {
-                return '/partner';
+                return route('partner.dashboard');
             }
 
-            return '/'.($request->cookie('locale') ?: 'en').'/account';
+            $locale = (string) $request->cookie('locale');
+            $locale = array_key_exists($locale, config('temple.locales'))
+                ? $locale
+                : config('temple.default_locale');
+
+            return route('account.dashboard', ['locale' => $locale]);
         });
 
         $middleware->redirectGuestsTo(function (Request $request): string {
@@ -67,8 +72,17 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             $locale = $request->route('locale') ?: ($request->cookie('locale') ?: 'en');
+            $returnPath = '/'.ltrim($request->path(), '/');
+            $basePath = (string) config('app.folder', '');
 
-            return route('sign-in', ['locale' => $locale, 'return' => '/'.ltrim($request->path(), '/')]);
+            if ($basePath !== '' && $returnPath !== $basePath && ! str_starts_with($returnPath, $basePath.'/')) {
+                $returnPath = $basePath.$returnPath;
+            }
+
+            return route('sign-in', [
+                'locale' => $locale,
+                'return' => $returnPath,
+            ]);
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

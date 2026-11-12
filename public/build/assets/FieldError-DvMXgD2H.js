@@ -1,0 +1,1 @@
+import{$ as e,Jt as t,et as n,lt as r,mr as i}from"./dist-POwtexY0.js";var a=[`id`],o=r({__name:`FieldError`,props:{id:{},message:{}},setup(r){return(o,s)=>r.message?(t(),n(`p`,{key:0,id:r.id,class:`mt-1.5 text-sm font-medium text-vermilion`,role:`alert`},i(r.message),9,a)):e(``,!0)}});export{o as t};

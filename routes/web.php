@@ -18,7 +18,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function (Request $request) {
     $locale = $request->cookie('locale');
 
-    return redirect('/'.(array_key_exists((string) $locale, config('temple.locales')) ? $locale : config('temple.default_locale')));
+    $locale = array_key_exists((string) $locale, config('temple.locales'))
+        ? $locale
+        : config('temple.default_locale');
+
+    return redirect()->route('home', ['locale' => $locale]);
 })->name('root');
 
 /*

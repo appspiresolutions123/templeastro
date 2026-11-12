@@ -1,0 +1,1 @@
+import{Xn as e}from"./dist-POwtexY0.js";var t=e({open:!1,title:``,description:``,confirmLabel:``,destructive:!0,resolve:null});function n(e){let n=t.resolve;t.open=!1,t.resolve=null,n?.(e)}function r(){return e=>new Promise(n=>{t.resolve?.(!1),Object.assign(t,{description:``,destructive:!0,...e,open:!0,resolve:n})})}export{n,r,t};
