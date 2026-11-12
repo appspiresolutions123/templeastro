@@ -103,7 +103,10 @@ return new class extends Migration
             $table->timestamp('seats_released_at')->nullable();
             $table->timestamps();
 
-            $table->index(['operator_provider_id', 'pilgrimage_departure_id']);
+            $table->index(
+                ['operator_provider_id', 'pilgrimage_departure_id'],
+                'pilgrimage_trips_operator_departure_idx',
+            );
         });
     }
 
