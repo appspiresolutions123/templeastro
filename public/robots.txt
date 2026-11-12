@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /admin
+Disallow: /*/account
+Disallow: /*/checkout
+Disallow: /*/book
+Disallow: /*/sign-in
+Disallow: /*/verify
+Disallow: /*/search
+Disallow: /sandbox-gateway
+Disallow: /files
+
+Sitemap: /sitemap.xml

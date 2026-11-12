@@ -1,0 +1,682 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        Poppins, 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-gold: var(--gold);
+    --color-gold-strong: var(--gold-strong);
+    --color-gold-foreground: var(--gold-foreground);
+    --color-vermilion: var(--vermilion);
+    --color-vermilion-foreground: var(--vermilion-foreground);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-surface: var(--surface);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--border, currentColor);
+    }
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Poppins', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif,
+            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+}
+
+:root {
+    /* Temple Astro — light theme (secondary). */
+    --background: #f6f7fb;
+    --foreground: #0b1230;
+    --card: #ffffff;
+    --card-foreground: #0b1230;
+    --popover: #ffffff;
+    --popover-foreground: #0b1230;
+    --primary: #2449e0;
+    --primary-foreground: #ffffff;
+    --secondary: #eaeefb;
+    --secondary-foreground: #0b1230;
+    --muted: #eef1f8;
+    --muted-foreground: #556087;
+    --accent: #e9eefc;
+    --accent-foreground: #0b1230;
+    --destructive: #d61f2c;
+    --destructive-foreground: #ffffff;
+    --border: #dfe4f2;
+    --input: #d5dbee;
+    --ring: #2449e0;
+    --gold: #f2b01e;
+    --gold-strong: #8a5a00;
+    --gold-foreground: #1a1300;
+    --vermilion: #d61f2c;
+    --vermilion-foreground: #ffffff;
+    --success: #0f8a5f;
+    --warning: #b26b00;
+    --info: #2449e0;
+    --surface: #f0f3fb;
+    --surface-2: #e8ecf8;
+    --glow-blue: rgb(36 73 224 / 0.12);
+    --glow-gold: rgb(242 176 30 / 0.16);
+    --glow-red: rgb(214 31 44 / 0.1);
+    --chart-1: #2449e0;
+    --chart-2: #f2b01e;
+    --chart-3: #d61f2c;
+    --chart-4: #7c5cff;
+    --chart-5: #0f8a5f;
+    --radius: 0.875rem;
+    --sidebar-background: #ffffff;
+    --sidebar-foreground: #0b1230;
+    --sidebar-primary: #2449e0;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eef1f8;
+    --sidebar-accent-foreground: #0b1230;
+    --sidebar-border: #dfe4f2;
+    --sidebar-ring: #2449e0;
+    --sidebar: #ffffff;
+}
+
+.dark {
+    /* Temple Astro — default dark theme: midnight navy, royal blue, saffron gold, kumkum red. */
+    --background: #050916;
+    --foreground: #edf1ff;
+    --card: #0b1124;
+    --card-foreground: #edf1ff;
+    --popover: #0d142b;
+    --popover-foreground: #edf1ff;
+    --primary: #3d6dff;
+    --primary-foreground: #ffffff;
+    --secondary: #131c38;
+    --secondary-foreground: #edf1ff;
+    --muted: #111933;
+    --muted-foreground: #9aa5c9;
+    --accent: #16204180;
+    --accent-foreground: #edf1ff;
+    --destructive: #f2414d;
+    --destructive-foreground: #ffffff;
+    --border: #1b2547;
+    --input: #212c52;
+    --ring: #5b83ff;
+    --gold: #ffc53d;
+    --gold-strong: #ffd36e;
+    --gold-foreground: #1a1300;
+    --vermilion: #f2414d;
+    --vermilion-foreground: #ffffff;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --info: #7ea0ff;
+    --surface: #0a1022;
+    --surface-2: #101832;
+    --glow-blue: rgb(61 109 255 / 0.28);
+    --glow-gold: rgb(255 197 61 / 0.18);
+    --glow-red: rgb(242 65 77 / 0.18);
+    --chart-1: #3d6dff;
+    --chart-2: #ffc53d;
+    --chart-3: #f2414d;
+    --chart-4: #a78bfa;
+    --chart-5: #34d399;
+    --sidebar-background: #070c1c;
+    --sidebar-foreground: #dfe6ff;
+    --sidebar-primary: #3d6dff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #121a36;
+    --sidebar-accent-foreground: #edf1ff;
+    --sidebar-border: #182143;
+    --sidebar-ring: #5b83ff;
+    --sidebar: #070c1c;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Temple Astro design utilities                                       */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+    /* Dark-only product: native scrollbars, date pickers and form controls render dark too. */
+    html.dark {
+        color-scheme: dark;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    :lang(te) {
+        line-height: 1.75;
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--gold) 45%, transparent);
+        color: var(--foreground);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        letter-spacing: -0.015em;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
+
+/* Shared form control used by public forms (contact, corrections, trip requests). */
+@layer components {
+    .ta-input {
+        width: 100%;
+        min-height: 2.75rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--background) 60%, transparent);
+        padding: 0.5rem 0.875rem;
+        font-size: 1rem;
+        color: var(--foreground);
+        outline: none;
+        transition:
+            border-color 150ms ease,
+            box-shadow 150ms ease;
+    }
+    .ta-input:hover {
+        border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+    }
+    .ta-input:focus-visible {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px
+            color-mix(in oklab, var(--primary) 20%, transparent);
+    }
+    .ta-input[aria-invalid='true'] {
+        border-color: var(--vermilion);
+    }
+    select.ta-input option {
+        background: var(--card);
+        color: var(--foreground);
+    }
+}
+
+@utility container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1rem;
+
+    @media (width >= 40rem) {
+        padding-inline: 1.5rem;
+    }
+
+    @media (width >= 64rem) {
+        padding-inline: 2rem;
+    }
+}
+
+@utility glass {
+    background: color-mix(in oklab, var(--card) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+}
+
+@utility text-gradient {
+    background-image: linear-gradient(
+        100deg,
+        var(--gold) 0%,
+        #ff9f43 38%,
+        var(--vermilion) 70%,
+        var(--primary) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+@utility text-gradient-blue {
+    background-image: linear-gradient(
+        100deg,
+        #9db5ff 0%,
+        var(--primary) 60%,
+        #7c5cff 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+@utility bg-aurora {
+    background:
+        radial-gradient(
+            60rem 30rem at 10% -10%,
+            var(--glow-blue),
+            transparent 60%
+        ),
+        radial-gradient(
+            40rem 24rem at 95% 0%,
+            var(--glow-red),
+            transparent 60%
+        ),
+        radial-gradient(
+            50rem 26rem at 50% 110%,
+            var(--glow-gold),
+            transparent 60%
+        );
+}
+
+@utility bg-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in oklab, var(--border) 55%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--border) 55%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@utility ring-gradient {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(
+            135deg,
+            color-mix(in oklab, var(--primary) 70%, transparent),
+            transparent 40%,
+            color-mix(in oklab, var(--gold) 60%, transparent) 70%,
+            color-mix(in oklab, var(--vermilion) 60%, transparent)
+        );
+        -webkit-mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: -1;
+    }
+}
+
+@utility card-hover {
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+        box-shadow: 0 18px 40px -18px var(--glow-blue);
+    }
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@keyframes ta-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes ta-spin-slow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@utility animate-float {
+    animation: ta-float 6s ease-in-out infinite;
+}
+
+@utility animate-spin-slow {
+    animation: ta-spin-slow 60s linear infinite;
+}
+
+/* ---------- Motion system (landing page and showcases) ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes ta-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@utility animate-marquee {
+    animation: ta-marquee 40s linear infinite;
+}
+
+@utility animate-marquee-slow {
+    animation: ta-marquee 70s linear infinite;
+}
+
+@keyframes ta-kenburns {
+    0% {
+        transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1.16) translate3d(-2%, -2%, 0);
+    }
+}
+
+@utility animate-kenburns {
+    animation: ta-kenburns 22s ease-in-out infinite alternate;
+}
+
+@keyframes ta-ember {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--drift, 20px), -70vh, 0) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@utility animate-ember {
+    animation: ta-ember var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes ta-flicker {
+    0%,
+    100% {
+        transform: scaleY(1) scaleX(1) rotate(-1deg);
+    }
+    25% {
+        transform: scaleY(1.08) scaleX(0.94) rotate(1.5deg);
+    }
+    50% {
+        transform: scaleY(0.95) scaleX(1.03) rotate(-2deg);
+    }
+    75% {
+        transform: scaleY(1.05) scaleX(0.97) rotate(1deg);
+    }
+}
+
+@utility animate-flicker {
+    transform-origin: 50% 90%;
+    animation: ta-flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes ta-glow-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@utility animate-glow {
+    animation: ta-glow-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes ta-scan {
+    0% {
+        top: 0%;
+    }
+    100% {
+        top: 100%;
+    }
+}
+
+@utility animate-scan {
+    animation: ta-scan 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes ta-needle {
+    0%,
+    100% {
+        transform: rotate(-14deg);
+    }
+    40% {
+        transform: rotate(10deg);
+    }
+    70% {
+        transform: rotate(-4deg);
+    }
+}
+
+@utility animate-needle {
+    transform-origin: 50% 50%;
+    animation: ta-needle 6s ease-in-out infinite;
+}
+
+@keyframes ta-word {
+    0% {
+        opacity: 0;
+        transform: translateY(60%);
+        filter: blur(6px);
+    }
+    12%,
+    88% {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-60%);
+        filter: blur(6px);
+    }
+}
+
+@utility animate-word {
+    animation: ta-word 2.6s ease-in-out both;
+}
+
+@keyframes ta-shimmer {
+    from {
+        background-position: -200% 0;
+    }
+    to {
+        background-position: 200% 0;
+    }
+}
+
+@utility text-shimmer {
+    background-image: linear-gradient(
+        90deg,
+        var(--gold) 0%,
+        #fff4d6 20%,
+        var(--gold) 40%,
+        var(--vermilion) 70%,
+        var(--gold) 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: ta-shimmer 6s linear infinite;
+}
+
+@utility mask-fade-x {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Printing (receipts, booking summaries): ink-friendly light colours and no site chrome. */
+@media print {
+    .dark {
+        --background: #ffffff;
+        --foreground: #0b1230;
+        --card: #ffffff;
+        --card-foreground: #0b1230;
+        --popover: #ffffff;
+        --popover-foreground: #0b1230;
+        --secondary: #f3f4f8;
+        --secondary-foreground: #0b1230;
+        --muted: #f3f4f8;
+        --muted-foreground: #4a5373;
+        --border: #d5dbee;
+        --primary: #2449e0;
+        --gold: #8a5a00;
+        --success: #0f6e4c;
+        --warning: #8a5300;
+        --vermilion: #b3121e;
+        --info: #2449e0;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+    }
+
+    [data-print='hide'],
+    .fixed.bottom-0 {
+        display: none !important;
+    }
+
+    .glass,
+    .bg-aurora {
+        background: none !important;
+        backdrop-filter: none !important;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
